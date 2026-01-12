@@ -1,9 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.core.database import engine, Base
+from app.routes.auth import auth_router
+
+# create database tables
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="WikiSmart-Edu API")
 
-# CORS configuration
+# CORS config
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -11,6 +16,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# routes
+app.include_router(auth_router)
+
+
+
+
+
+
 
 @app.get("/")
 async def root():
