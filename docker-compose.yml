@@ -1,16 +1,25 @@
+version: "3.9"
 
 services:
-  api:
-    build: ./api
-    container_name: wiki_api
-    env_file:
-      - .env
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: chatbot_chromadb
     ports:
-      - "8000:8000"
-    depends_on:
-      - db
+      - "6333:8000" 
     volumes:
-      - ./api/app:/app/app
+      - ./chromadb:/chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      PERSIST_DIRECTORY: "/chroma"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    command: >
+      uvicorn chromadb.app:app
+      --host 0.0.0.0
+      --port 8000
+    networks:
+      - wiki-network
+
 
   db:
     image: postgres:15
@@ -21,6 +30,27 @@ services:
       POSTGRES_DB: wiki_db
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - wiki-network
+
+
+  api:
+    build: ./api
+    container_name: wiki_api
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      chromadb:
+        condition: service_started
+      db:
+        condition: service_started
+    volumes:
+      - ./api/app:/app/app
+    networks:
+      - wiki-network
+
 
   frontend:
     build: ./frontend
@@ -35,6 +65,14 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+    networks:
+      - wiki-network
+
 
 volumes:
   postgres_data:
+
+
+networks:
+  wiki-network:
+    driver: bridge
