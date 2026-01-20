@@ -1,5 +1,5 @@
 from pydantic import BaseModel, HttpUrl
-from typing import Literal, Optional
+from typing import Literal, Optional, Dict
 
 
 class WikiRequest(BaseModel):
@@ -11,3 +11,4 @@ class ExtractedTextResponse(BaseModel):
     title: Optional[str] = None
     filename: Optional[str] = None
     text: str
+    sections: Optional[Dict[str, str]] = None

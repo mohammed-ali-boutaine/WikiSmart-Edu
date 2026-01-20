@@ -8,7 +8,7 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="WikiSmart-Edu API")
 
-# CORS config
+# cors
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -19,11 +19,6 @@ app.add_middleware(
 
 # routes
 app.include_router(auth_router)
-
-
-
-
-
 
 
 @app.get("/")

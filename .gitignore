@@ -2,3 +2,5 @@
 .todo
 __pycache__/
 *.pyc
+*.todo
+/test
