@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, Boolean, Enum as SQLEnum
+from sqlalchemy.orm import relationship
 from app.core.database import Base
 import enum
 
@@ -15,3 +16,6 @@ class User(Base):
     hashed_password = Column(String, nullable=False)
     role = Column(SQLEnum(RoleEnum), default=RoleEnum.USER, nullable=False)
     is_active = Column(Boolean, default=True)
+    
+    # Relationships
+    quiz_attempts = relationship("QuizAttempt", back_populates="user")
