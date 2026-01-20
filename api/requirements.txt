@@ -17,4 +17,12 @@ pydantic
 pypdf
 langchain
 langchain-community
-wikipedia 
+wikipedia
+reportlab 
+
+# HTTP requests for AI service
+requests
+
+# AI Provider SDKs
+google-generativeai>=0.3.0
+groq>=0.4.0 
