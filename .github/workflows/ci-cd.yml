@@ -27,17 +27,17 @@ jobs:
 
       - name: Build and start services
         run: |
-          docker-compose up -d --build
+          docker compose up -d --build
           
       - name: Wait for services to be healthy
         run: |
           echo "Waiting for services to start..."
           sleep 30
-          docker-compose ps
+          docker compose ps
 
       - name: Check ChromaDB
         run: |
-          docker-compose exec -T chromadb curl -f http://localhost:8000/api/v1/heartbeat || exit 1
+          docker compose exec -T chromadb curl -f http://localhost:8000/api/v1/heartbeat || exit 1
 
       - name: Check API
         run: |
@@ -45,21 +45,21 @@ jobs:
 
       - name: Run API tests
         run: |
-          docker-compose exec -T api pytest -v || true
+          docker compose exec -T api pytest -v || true
 
       - name: Check Frontend build
         run: |
-          docker-compose exec -T frontend npm run build
+          docker compose exec -T frontend npm run build
 
       - name: Show logs on failure
         if: failure()
         run: |
-          docker-compose logs
+          docker compose logs
 
       - name: Cleanup
         if: always()
         run: |
-          docker-compose down -v
+          docker compose down -v
 
   lint:
     name: Lint and Format Check
