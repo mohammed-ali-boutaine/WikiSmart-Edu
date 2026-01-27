@@ -37,7 +37,7 @@ jobs:
 
       - name: Check ChromaDB
         run: |
-          curl -f http://localhost:6333/api/v1/heartbeat || exit 1
+          curl -f http://localhost:6333/api/v1 || exit 1
 
       - name: Check API
         run: |
