@@ -1,6 +1,5 @@
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
-from typing import Dict
 from app.models.article import Article
 from app.models.quiz_attempt import QuizAttempt
 from app.schemas.article import (
@@ -13,6 +12,7 @@ from app.schemas.article import (
     QuizResponse
 )
 from app.services.ai_service import AiService
+
 
 
 class ArticleService:
@@ -38,6 +38,11 @@ class ArticleService:
         if not article:
             raise HTTPException(status_code=404, detail="Article not found")
         return article
+
+    def get_user_articles(self, db: Session, user_id: int) -> list[Article]:
+        """Get all articles for a specific user"""
+        articles = db.query(Article).filter(Article.user_id == user_id).order_by(Article.created_at.desc()).all()
+        return articles
 
     def process_summary(self, request: SummaryRequest) -> SummaryResponse:
         """Process summary request"""

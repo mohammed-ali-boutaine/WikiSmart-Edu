@@ -6,7 +6,8 @@ log_dir = Path("logs")
 log_dir.mkdir(exist_ok=True)
 
 
-LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+# VSCode-clickable format: includes file path and line number
+LOG_FORMAT = "%(asctime)s - %(levelname)s - [%(pathname)s:%(lineno)d] - %(name)s - %(message)s"
 DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 
 

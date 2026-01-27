@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field
 
 
 class QuizSubmitRequest(BaseModel):
-    score: float = Field(ge=0, le=100, description="Quiz score between 0 and 100")
+    score: float = Field(..., ge=0, le=100, description="Quiz score as a percentage (0-100). Example: 85.5 for 85.5%")
 
 
 class QuizAttemptResponse(BaseModel):

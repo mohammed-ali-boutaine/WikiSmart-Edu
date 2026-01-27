@@ -3,18 +3,18 @@ import requests
 import tempfile
 import os
 import re
-from typing import Dict, List
+from typing import Dict
 from urllib.parse import urlparse
-from dotenv import load_dotenv
 from fastapi import UploadFile, HTTPException
 from langchain_community.document_loaders import PyPDFLoader
 
-load_dotenv()
 
-CONTACT_EMAIL = os.getenv("CONTACT_EMAIL")
 
-if not CONTACT_EMAIL:
-    raise RuntimeError("CONTACT_EMAIL is not set in .env")
+from app.core.config import settings
+
+CONTACT_EMAIL =settings.CONTACT_EMAIL
+
+
 
 # wiki config
 session = requests.Session()

@@ -21,6 +21,15 @@ from app.models.user import User
 article_router = APIRouter(prefix="/articles", tags=["Articles"])
 
 
+@article_router.get("/", response_model=List[ArticleResponse])
+async def get_user_articles(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    """Get all articles for the current user"""
+    return await article_controller.get_user_articles(current_user, db)
+
+
 @article_router.post("/", response_model=ArticleResponse, status_code=status.HTTP_201_CREATED)
 async def create_article(
     article_data: ArticleCreate,
@@ -28,7 +37,7 @@ async def create_article(
     current_user: User = Depends(get_current_user)
 ):
     """Create a new article"""
-    return await article_controller.create_article(article_data, db)
+    return await article_controller.create_article(article_data, current_user, db)
 
 
 @article_router.get("/{article_id}", response_model=ArticleResponse)

@@ -37,6 +37,15 @@ class ArticleController:
         article = self.article_service.get_article_by_id(db, article_id)
         return ArticleResponse.model_validate(article)
 
+    async def get_user_articles(
+        self,
+        current_user: User,
+        db: Session = Depends(get_db)
+    ) -> list[ArticleResponse]:
+        """Get all articles for the current user"""
+        articles = self.article_service.get_user_articles(db, current_user.id)
+        return [ArticleResponse.model_validate(article) for article in articles]
+
     async def process_article(
         self,
         request: ProcessArticleRequest,
