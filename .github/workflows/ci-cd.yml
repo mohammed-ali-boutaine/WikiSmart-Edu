@@ -16,14 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Create .env file
-        run: |
-          cat > .env << EOF
-          DATABASE_URL=postgresql://wiki:wiki@db:5432/wiki_db
-          SECRET_KEY=test-secret-key-for-ci
-          CHROMA_HOST=chromadb
-          CHROMA_PORT=8000
-          EOF
+      # - name: Create .env file
+      #   run: |
+      #     cat > .env << EOF
+      #     DATABASE_URL=postgresql://wiki:wiki@db:5432/wiki_db
+      #     SECRET_KEY=test-secret-key-for-ci
+      #     CHROMA_HOST=chromadb
+      #     CHROMA_PORT=8000
+      #     EOF
 
       - name: Build and start services
         run: |
