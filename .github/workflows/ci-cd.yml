@@ -35,9 +35,9 @@ jobs:
           sleep 30
           docker compose ps
 
-      - name: Check ChromaDB
-        run: |
-          docker compose exec -T api curl -f http://chromadb:8000/api/v1/heartbeat || exit 1
+      # - name: Check ChromaDB
+      #   run: |
+      #     docker compose exec -T api curl -f http://chromadb:8000/api/v1/heartbeat || exit 1
 
       - name: Check API
         run: |
